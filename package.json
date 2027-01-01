@@ -1,0 +1,13 @@
+{
+  "name": "@jailerobelisk/turso-planetscale-edge-db",
+  "version": "2.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Production AI coding agent skills and workspace verification rules (turso, planetscale, sqlite, sql, drizzle-sql-pro).",
+  "scripts": {
+    "postinstall": "node skills/turso/scripts/check-turso.mjs --json",
+    "prepare": "node skills/turso/scripts/check-turso.mjs --json",
+    "check": "node skills/turso/scripts/check-turso.mjs --json",
+    "test": "node skills/turso/scripts/check-turso.mjs --json"
+  }
+}
