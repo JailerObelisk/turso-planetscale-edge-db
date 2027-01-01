@@ -16,10 +16,10 @@ Production SQLite 3 embedded database engineering covering WAL concurrency pragm
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-sqlite.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/sqlite/scripts/check-sqlite.mjs --json || node "$HOME/.agents/skills/sqlite/scripts/check-sqlite.mjs" --json || node "%USERPROFILE%/.agents/skills/sqlite/scripts/check-sqlite.mjs" --json || node .claude/skills/sqlite/scripts/check-sqlite.mjs --json || node .cursor/skills/sqlite/scripts/check-sqlite.mjs --json
+node .agents/skills/sqlite/scripts/check-sqlite.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/sqlite/scripts/check-sqlite.mjs`, `.claude/skills/sqlite/scripts/check-sqlite.mjs`, `.cursor/skills/sqlite/scripts/check-sqlite.mjs` and global `-g` installs at `~/.agents/skills/sqlite/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/sqlite/scripts/check-sqlite.mjs --json` or `node .cursor/skills/sqlite/scripts/check-sqlite.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-sqlite.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

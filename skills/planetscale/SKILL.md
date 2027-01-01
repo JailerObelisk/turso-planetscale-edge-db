@@ -16,10 +16,10 @@ Production PlanetScale and Vitess engineering covering sharded `vschema.json` pr
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-planetscale.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/planetscale/scripts/check-planetscale.mjs --json || node "$HOME/.agents/skills/planetscale/scripts/check-planetscale.mjs" --json || node "%USERPROFILE%/.agents/skills/planetscale/scripts/check-planetscale.mjs" --json || node .claude/skills/planetscale/scripts/check-planetscale.mjs --json || node .cursor/skills/planetscale/scripts/check-planetscale.mjs --json
+node .agents/skills/planetscale/scripts/check-planetscale.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/planetscale/scripts/check-planetscale.mjs`, `.claude/skills/planetscale/scripts/check-planetscale.mjs`, `.cursor/skills/planetscale/scripts/check-planetscale.mjs` and global `-g` installs at `~/.agents/skills/planetscale/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/planetscale/scripts/check-planetscale.mjs --json` or `node .cursor/skills/planetscale/scripts/check-planetscale.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-planetscale.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
