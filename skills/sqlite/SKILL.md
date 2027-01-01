@@ -4,7 +4,7 @@ description: "Production SQLite 3 embedded database engineering covering WAL con
 license: MIT
 metadata:
   category: "ORMs And Relational Databases"
-  version: "1.1.2"
+  version: "2.4.0"
 ---
 
 # SQLite
@@ -21,6 +21,16 @@ Apply this skill when working on tasks involving:
 - Building external-content `fts5` full-text search indexes synchronized atomically via `AFTER INSERT/UPDATE/DELETE` triggers
 - Designing covering partial indexes and running `PRAGMA optimize` before graceful connection teardown
 - Implementing hot online backups using `VACUUM INTO` or the SQLite Backup API without corrupting `-wal` files
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-sqlite.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/sqlite/scripts/check-sqlite.mjs --json || node .claude/skills/sqlite/scripts/check-sqlite.mjs --json || node .cursor/skills/sqlite/scripts/check-sqlite.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/sqlite/scripts/check-sqlite.mjs`, `.claude/skills/sqlite/scripts/check-sqlite.mjs`, or `.cursor/skills/sqlite/scripts/check-sqlite.mjs`.)*
 
 ## Architecture & Implementation Rules
 
