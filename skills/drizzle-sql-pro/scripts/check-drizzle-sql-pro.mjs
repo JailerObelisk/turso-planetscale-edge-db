@@ -4,6 +4,7 @@
 // Repository Baseline Suite: JailerObelisk/turso-planetscale-edge-db (edition 0d405d678546)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "drizzle-sql-pro";
 const SKILL_TITLE = "Drizzle SQL Pro";

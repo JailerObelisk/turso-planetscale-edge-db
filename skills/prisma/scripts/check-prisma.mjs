@@ -4,6 +4,7 @@
 // Repository Baseline Suite: JailerObelisk/turso-planetscale-edge-db (edition 03b0595aad1e)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "prisma";
 const SKILL_TITLE = "Prisma";

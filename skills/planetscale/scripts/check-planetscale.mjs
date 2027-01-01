@@ -4,6 +4,7 @@
 // Repository Baseline Suite: JailerObelisk/turso-planetscale-edge-db (edition 2b9ac0d5263f)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "planetscale";
 const SKILL_TITLE = "PlanetScale";

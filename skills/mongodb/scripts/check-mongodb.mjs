@@ -4,6 +4,7 @@
 // Repository Baseline Suite: JailerObelisk/turso-planetscale-edge-db (edition 520d13a36292)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "mongodb";
 const SKILL_TITLE = "MongoDB";

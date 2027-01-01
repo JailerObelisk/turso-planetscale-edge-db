@@ -4,6 +4,7 @@
 // Repository Baseline Suite: JailerObelisk/turso-planetscale-edge-db (edition 945dbc75042b)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "cloudflare-workers";
 const SKILL_TITLE = "Cloudflare Workers";
