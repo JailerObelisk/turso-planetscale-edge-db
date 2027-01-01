@@ -11,6 +11,16 @@ metadata:
 
 Production PlanetScale and Vitess engineering covering sharded `vschema.json` primary vindex colocation, consistent unique lookup vindexes, sequence tables, database branches, and non-blocking deploy requests.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-planetscale.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/planetscale/scripts/check-planetscale.mjs --json || node "$HOME/.agents/skills/planetscale/scripts/check-planetscale.mjs" --json || node "%USERPROFILE%/.agents/skills/planetscale/scripts/check-planetscale.mjs" --json || node .claude/skills/planetscale/scripts/check-planetscale.mjs --json || node .cursor/skills/planetscale/scripts/check-planetscale.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/planetscale/scripts/check-planetscale.mjs`, `.claude/skills/planetscale/scripts/check-planetscale.mjs`, `.cursor/skills/planetscale/scripts/check-planetscale.mjs` and global `-g` installs at `~/.agents/skills/planetscale/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -21,16 +31,6 @@ Apply this skill when working on tasks involving:
 - Executing zero-downtime schema changes through PlanetScale branches and Online DDL Deploy Requests
 - Eliminating cross-shard scatter-gather queries and distributed 2PC overhead in VTGate query routing
 - Configuring PlanetScale read-only replicas, connection-string pooling, and MySQL InnoDB primary-key hygiene
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-planetscale.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/planetscale/scripts/check-planetscale.mjs --json || node .claude/skills/planetscale/scripts/check-planetscale.mjs --json || node .cursor/skills/planetscale/scripts/check-planetscale.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/planetscale/scripts/check-planetscale.mjs`, `.claude/skills/planetscale/scripts/check-planetscale.mjs`, or `.cursor/skills/planetscale/scripts/check-planetscale.mjs`.)*
 
 ## Architecture & Implementation Rules
 

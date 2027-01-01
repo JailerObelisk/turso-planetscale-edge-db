@@ -11,6 +11,16 @@ metadata:
 
 Production Prisma ORM schema modeling and PostgreSQL query engineering covering pooled versus direct migration URLs, exact decimal precision, composite tenant indexes, and expand-contract migrations.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-prisma.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/prisma/scripts/check-prisma.mjs --json || node "$HOME/.agents/skills/prisma/scripts/check-prisma.mjs" --json || node "%USERPROFILE%/.agents/skills/prisma/scripts/check-prisma.mjs" --json || node .claude/skills/prisma/scripts/check-prisma.mjs --json || node .cursor/skills/prisma/scripts/check-prisma.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/prisma/scripts/check-prisma.mjs`, `.claude/skills/prisma/scripts/check-prisma.mjs`, `.cursor/skills/prisma/scripts/check-prisma.mjs` and global `-g` installs at `~/.agents/skills/prisma/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -21,16 +31,6 @@ Apply this skill when working on tasks involving:
 - Designing zero-downtime expand-contract schema migrations without long `ACCESS EXCLUSIVE` table locks
 - Enforcing financial precision with `@db.Decimal(19, 4)` and optimistic concurrency via version columns
 - Structuring interactive `$transaction` isolation levels, bounded `maxWait`/`timeout` guards, and typed error codes (`P2002`, `P2025`)
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-prisma.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/prisma/scripts/check-prisma.mjs --json || node .claude/skills/prisma/scripts/check-prisma.mjs --json || node .cursor/skills/prisma/scripts/check-prisma.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/prisma/scripts/check-prisma.mjs`, `.claude/skills/prisma/scripts/check-prisma.mjs`, or `.cursor/skills/prisma/scripts/check-prisma.mjs`.)*
 
 ## Architecture & Implementation Rules
 

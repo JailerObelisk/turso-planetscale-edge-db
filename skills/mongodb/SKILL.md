@@ -11,6 +11,16 @@ metadata:
 
 Production MongoDB document modeling and driver engineering covering ESR compound index ordering, bounded embedded arrays, `Decimal128` accounting, and retryable multi-document replica-set transactions.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-mongodb.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/mongodb/scripts/check-mongodb.mjs --json || node "$HOME/.agents/skills/mongodb/scripts/check-mongodb.mjs" --json || node "%USERPROFILE%/.agents/skills/mongodb/scripts/check-mongodb.mjs" --json || node .claude/skills/mongodb/scripts/check-mongodb.mjs --json || node .cursor/skills/mongodb/scripts/check-mongodb.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/mongodb/scripts/check-mongodb.mjs`, `.claude/skills/mongodb/scripts/check-mongodb.mjs`, `.cursor/skills/mongodb/scripts/check-mongodb.mjs` and global `-g` installs at `~/.agents/skills/mongodb/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -21,16 +31,6 @@ Apply this skill when working on tasks involving:
 - Preventing floating-point drift in financial documents with BSON `Decimal128` and JSON Schema collection validators
 - Bounding aggregation pipelines with `$match`-first pruning, `maxTimeMS`, and cursor batch limits
 - Handling idempotent writes and duplicate-key error code `11000` cleanly across retryable MongoDB commands
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-mongodb.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/mongodb/scripts/check-mongodb.mjs --json || node .claude/skills/mongodb/scripts/check-mongodb.mjs --json || node .cursor/skills/mongodb/scripts/check-mongodb.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/mongodb/scripts/check-mongodb.mjs`, `.claude/skills/mongodb/scripts/check-mongodb.mjs`, or `.cursor/skills/mongodb/scripts/check-mongodb.mjs`.)*
 
 ## Architecture & Implementation Rules
 
