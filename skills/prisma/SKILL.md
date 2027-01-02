@@ -4,7 +4,7 @@ description: "Production Prisma ORM schema modeling and PostgreSQL query enginee
 license: MIT
 metadata:
   category: "ORMs And Relational Databases"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Prisma

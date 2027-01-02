@@ -4,7 +4,7 @@ description: "Production SQLite 3 embedded database engineering covering WAL con
 license: MIT
 metadata:
   category: "ORMs And Relational Databases"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # SQLite

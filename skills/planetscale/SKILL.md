@@ -4,7 +4,7 @@ description: "Production PlanetScale and Vitess engineering covering sharded `vs
 license: MIT
 metadata:
   category: "Edge And Serverless Databases"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # PlanetScale

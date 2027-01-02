@@ -4,7 +4,7 @@ description: "Production MongoDB document modeling and driver engineering coveri
 license: MIT
 metadata:
   category: "NoSQL And Caching Databases"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # MongoDB
