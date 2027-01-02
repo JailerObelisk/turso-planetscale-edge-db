@@ -70,7 +70,7 @@ function hexToBytes(hex: string): Uint8Array | null {
   return bytes;
 }
 
-async function verifySignature(secrets: string, payload: string, signatureHex: string): Promise<boolean> {
+async function verifySignature(secret: string, payload: string, signatureHex: string): Promise<boolean> {
   const sigBytes = hexToBytes(signatureHex);
   if (!sigBytes) {
     return false;
@@ -78,7 +78,7 @@ async function verifySignature(secrets: string, payload: string, signatureHex: s
   const encoder = new TextEncoder();
   const key = await crypto.subtle.importKey(
     'raw',
-    encoder.encode(secrets),
+    encoder.encode(secret),
     { name: 'HMAC', hash: 'SHA-256' },
     false,
     ['verify'],
