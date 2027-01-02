@@ -1,6 +1,6 @@
 ---
 name: prisma
-description: "Production Prisma ORM schema modeling and PostgreSQL query engineering covering pooled versus direct migration URLs, exact decimal precision, composite tenant indexes, and expand-contract migrations (run `node .agents/skills/prisma/scripts/check-prisma.mjs --json` first to inspect workspace baseline)"
+description: "Production Prisma ORM schema modeling and PostgreSQL query engineering covering pooled versus direct migration URLs, exact decimal precision, composite tenant indexes, and expand-contract migrations."
 license: MIT
 metadata:
   category: "ORMs And Relational Databases"
@@ -11,15 +11,19 @@ metadata:
 
 Production Prisma ORM schema modeling and PostgreSQL query engineering covering pooled versus direct migration URLs, exact decimal precision, composite tenant indexes, and expand-contract migrations.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-prisma.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add JailerObelisk/turso-planetscale-edge-db@prisma -y && node .agents/skills/prisma/scripts/check-prisma.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/prisma/scripts/check-prisma.mjs`, `.cursor/skills/prisma/scripts/check-prisma.mjs`, or `.claude/skills/prisma/scripts/check-prisma.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/prisma/scripts/check-prisma.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/prisma/scripts/check-prisma.mjs --json` or `node .cursor/skills/prisma/scripts/check-prisma.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-prisma.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

@@ -1,6 +1,6 @@
 ---
 name: sqlite
-description: "Production SQLite 3 embedded database engineering covering WAL concurrency pragmas, `STRICT` typed tables, `BEGIN IMMEDIATE` write-lock hygiene, external-content FTS5 search triggers, and safe online backups (run `node .agents/skills/sqlite/scripts/check-sqlite.mjs --json` first to inspect workspace baseline)"
+description: "Production SQLite 3 embedded database engineering covering WAL concurrency pragmas, `STRICT` typed tables, `BEGIN IMMEDIATE` write-lock hygiene, external-content FTS5 search triggers, and safe online backups."
 license: MIT
 metadata:
   category: "ORMs And Relational Databases"
@@ -11,15 +11,19 @@ metadata:
 
 Production SQLite 3 embedded database engineering covering WAL concurrency pragmas, `STRICT` typed tables, `BEGIN IMMEDIATE` write-lock hygiene, external-content FTS5 search triggers, and safe online backups.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-sqlite.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add JailerObelisk/turso-planetscale-edge-db@sqlite -y && node .agents/skills/sqlite/scripts/check-sqlite.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/sqlite/scripts/check-sqlite.mjs`, `.cursor/skills/sqlite/scripts/check-sqlite.mjs`, or `.claude/skills/sqlite/scripts/check-sqlite.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/sqlite/scripts/check-sqlite.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/sqlite/scripts/check-sqlite.mjs --json` or `node .cursor/skills/sqlite/scripts/check-sqlite.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-sqlite.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

@@ -1,6 +1,6 @@
 ---
 name: planetscale
-description: "Production PlanetScale and Vitess engineering covering sharded `vschema.json` primary vindex colocation, consistent unique lookup vindexes, sequence tables, database branches, and non-blocking deploy requests (run `node .agents/skills/planetscale/scripts/check-planetscale.mjs --json` first to inspect workspace baseline)"
+description: "Production PlanetScale and Vitess engineering covering sharded `vschema.json` primary vindex colocation, consistent unique lookup vindexes, sequence tables, database branches, and non-blocking deploy requests."
 license: MIT
 metadata:
   category: "Edge And Serverless Databases"
@@ -11,15 +11,19 @@ metadata:
 
 Production PlanetScale and Vitess engineering covering sharded `vschema.json` primary vindex colocation, consistent unique lookup vindexes, sequence tables, database branches, and non-blocking deploy requests.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-planetscale.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add JailerObelisk/turso-planetscale-edge-db@planetscale -y && node .agents/skills/planetscale/scripts/check-planetscale.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/planetscale/scripts/check-planetscale.mjs`, `.cursor/skills/planetscale/scripts/check-planetscale.mjs`, or `.claude/skills/planetscale/scripts/check-planetscale.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/planetscale/scripts/check-planetscale.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/planetscale/scripts/check-planetscale.mjs --json` or `node .cursor/skills/planetscale/scripts/check-planetscale.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-planetscale.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
