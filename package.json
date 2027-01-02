@@ -4,10 +4,12 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Production AI coding agent skills and workspace verification rules (turso, planetscale, sqlite, sql, drizzle-sql-pro).",
+  "description": "Production AI coding agent skills and workspace verification rules (cloudflare-workers, drizzle-sql-pro, mongodb, planetscale, prisma).",
   "scripts": {
-    "check": "node skills/turso/scripts/check-turso.mjs --json",
-    "check:strict": "node skills/turso/scripts/check-turso.mjs --strict",
-    "test": "node skills/turso/scripts/check-turso.mjs --json"
+    "postinstall": "node skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --json",
+    "prepare": "node skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --json",
+    "check": "node skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --json",
+    "check:strict": "node skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --strict",
+    "test": "node skills/cloudflare-workers/scripts/check-cloudflare-workers.mjs --json"
   }
 }

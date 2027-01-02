@@ -5,9 +5,12 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
+    "postinstall": "node scripts/check-sqlite.mjs --json",
+    "prepare": "node scripts/check-sqlite.mjs --json",
     "check": "node scripts/check-sqlite.mjs --json",
     "check:strict": "node scripts/check-sqlite.mjs --strict",
-    "check:schema": "node scripts/check-sqlite.mjs --schema"
+    "check:schema": "node scripts/check-sqlite.mjs --schema",
+    "test": "node scripts/check-sqlite.mjs --json"
   },
   "dependencies": {
     "minimist": "^1.2.8"

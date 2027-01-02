@@ -5,9 +5,12 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
+    "postinstall": "node scripts/check-drizzle-sql-pro.mjs --json",
+    "prepare": "node scripts/check-drizzle-sql-pro.mjs --json",
     "check": "node scripts/check-drizzle-sql-pro.mjs --json",
     "check:strict": "node scripts/check-drizzle-sql-pro.mjs --strict",
-    "check:schema": "node scripts/check-drizzle-sql-pro.mjs --schema"
+    "check:schema": "node scripts/check-drizzle-sql-pro.mjs --schema",
+    "test": "node scripts/check-drizzle-sql-pro.mjs --json"
   },
   "dependencies": {
     "minimist": "^1.2.8"
