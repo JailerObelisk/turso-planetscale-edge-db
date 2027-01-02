@@ -1,6 +1,6 @@
 ---
 name: mongodb
-description: "Production MongoDB document modeling and driver engineering covering ESR compound index ordering, bounded embedded arrays, `Decimal128` accounting, and retryable multi-document replica-set transactions."
+description: "Production MongoDB document modeling and driver engineering covering ESR compound index ordering, bounded embedded arrays, `Decimal128` accounting, and retryable multi-document replica-set transactions (run `node .agents/skills/mongodb/scripts/check-mongodb.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "NoSQL And Caching Databases"

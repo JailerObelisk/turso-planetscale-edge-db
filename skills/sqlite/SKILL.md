@@ -1,6 +1,6 @@
 ---
 name: sqlite
-description: "Production SQLite 3 embedded database engineering covering WAL concurrency pragmas, `STRICT` typed tables, `BEGIN IMMEDIATE` write-lock hygiene, external-content FTS5 search triggers, and safe online backups."
+description: "Production SQLite 3 embedded database engineering covering WAL concurrency pragmas, `STRICT` typed tables, `BEGIN IMMEDIATE` write-lock hygiene, external-content FTS5 search triggers, and safe online backups (run `node .agents/skills/sqlite/scripts/check-sqlite.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "ORMs And Relational Databases"

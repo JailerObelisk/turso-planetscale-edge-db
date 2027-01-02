@@ -1,6 +1,6 @@
 ---
 name: prisma
-description: "Production Prisma ORM schema modeling and PostgreSQL query engineering covering pooled versus direct migration URLs, exact decimal precision, composite tenant indexes, and expand-contract migrations."
+description: "Production Prisma ORM schema modeling and PostgreSQL query engineering covering pooled versus direct migration URLs, exact decimal precision, composite tenant indexes, and expand-contract migrations (run `node .agents/skills/prisma/scripts/check-prisma.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "ORMs And Relational Databases"

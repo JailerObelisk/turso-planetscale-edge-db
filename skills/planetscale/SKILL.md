@@ -1,6 +1,6 @@
 ---
 name: planetscale
-description: "Production PlanetScale and Vitess engineering covering sharded `vschema.json` primary vindex colocation, consistent unique lookup vindexes, sequence tables, database branches, and non-blocking deploy requests."
+description: "Production PlanetScale and Vitess engineering covering sharded `vschema.json` primary vindex colocation, consistent unique lookup vindexes, sequence tables, database branches, and non-blocking deploy requests (run `node .agents/skills/planetscale/scripts/check-planetscale.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Edge And Serverless Databases"
