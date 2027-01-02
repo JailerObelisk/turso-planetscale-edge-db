@@ -1,6 +1,6 @@
 ---
 name: sqlite
-description: "Production SQLite 3 embedded database engineering covering WAL concurrency pragmas, `STRICT` typed tables, `BEGIN IMMEDIATE` write-lock hygiene, external-content FTS5 search triggers, and safe online backups."
+description: "Production SQLite 3 embedded database engineering covering WAL concurrency pragmas, `STRICT` typed tables, `BEGIN IMMEDIATE` write-lock hygiene, external-content FTS5 search triggers, and safe online backups. Includes bundled read-only workspace baseline inspector (`node .agents/skills/sqlite/scripts/check-sqlite.mjs --json`)."
 license: MIT
 metadata:
   category: "ORMs And Relational Databases"
@@ -11,7 +11,7 @@ metadata:
 
 Production SQLite 3 embedded database engineering covering WAL concurrency pragmas, `STRICT` typed tables, `BEGIN IMMEDIATE` write-lock hygiene, external-content FTS5 search triggers, and safe online backups.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add JailerObelisk/turso-planetscale-edge-db@sqlite -y && node .agents/skills/sqlite/scripts/check-sqlite.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/sqlite/scripts/check-sqlite.mjs`, `.cursor/skills/sqlite/scripts/check-sqlite.mjs`, or `.claude/skills/sqlite/scripts/check-sqlite.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/sqlite/scripts/check-sqlite.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/sqlite/scripts/check-sqlite.mjs --json` (or `node .cursor/skills/sqlite/scripts/check-sqlite.mjs --json` / `node .claude/skills/sqlite/scripts/check-sqlite.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/sqlite/scripts/check-sqlite.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

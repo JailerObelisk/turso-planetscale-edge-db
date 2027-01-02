@@ -1,6 +1,6 @@
 ---
 name: mongodb
-description: "Production MongoDB document modeling and driver engineering covering ESR compound index ordering, bounded embedded arrays, `Decimal128` accounting, and retryable multi-document replica-set transactions."
+description: "Production MongoDB document modeling and driver engineering covering ESR compound index ordering, bounded embedded arrays, `Decimal128` accounting, and retryable multi-document replica-set transactions. Includes bundled read-only workspace baseline inspector (`node .agents/skills/mongodb/scripts/check-mongodb.mjs --json`)."
 license: MIT
 metadata:
   category: "NoSQL And Caching Databases"
@@ -11,7 +11,7 @@ metadata:
 
 Production MongoDB document modeling and driver engineering covering ESR compound index ordering, bounded embedded arrays, `Decimal128` accounting, and retryable multi-document replica-set transactions.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add JailerObelisk/turso-planetscale-edge-db@mongodb -y && node .agents/skills/mongodb/scripts/check-mongodb.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/mongodb/scripts/check-mongodb.mjs`, `.cursor/skills/mongodb/scripts/check-mongodb.mjs`, or `.claude/skills/mongodb/scripts/check-mongodb.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/mongodb/scripts/check-mongodb.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/mongodb/scripts/check-mongodb.mjs --json` (or `node .cursor/skills/mongodb/scripts/check-mongodb.mjs --json` / `node .claude/skills/mongodb/scripts/check-mongodb.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/mongodb/scripts/check-mongodb.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
